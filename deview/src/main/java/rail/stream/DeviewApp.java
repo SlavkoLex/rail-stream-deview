@@ -12,8 +12,6 @@ import java.io.IOException;
 
 public class DeviewApp extends Application {
 
-    private static Scene scene;
-
     @Override
     public void start(Stage stage) throws IOException { 
 
@@ -21,7 +19,8 @@ public class DeviewApp extends Application {
 
         FXMLLoader fxmlLoader = getFXMLLoader("/rail/stream/views/primary");
 
-        Parent loadedSceneParts = fxmlLoader.load();
+        Parent mainScenElements = fxmlLoader.load();
+
         PrimaryController controller = fxmlLoader.getController();
 
         controller.setFirstSensorPlaceLabel("Техникум (1361 км)"); // -- Required: Dinamic info (Mockup)
@@ -44,15 +43,22 @@ public class DeviewApp extends Application {
         // TODO: Implement Average speed calculator
         controller.setAverageSpeedTrainsLabel("18.25"); // -- Required: Dinamic info (Mockup)
 
-        scene = new Scene(loadedSceneParts, 1024, 700); // -- Задает размер главного окна
+        Scene scene = getScene(mainScenElements, 1024, 700); // -- Задает размер главного окна
 
         stage.setScene(scene);
+
         stage.show();
+
+        System.out.println("Show !!");
     }
 
 
-    private static FXMLLoader getFXMLLoader(String fxml){
+    private FXMLLoader getFXMLLoader(String fxml){
         return new FXMLLoader(DeviewApp.class.getResource(fxml + ".fxml"));
+    }
+
+    private Scene getScene(Parent sceneElements, int widthScene, int heightScene){
+        return new Scene(sceneElements, widthScene, heightScene);
     }
 
     public static void main(String[] args) {
