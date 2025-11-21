@@ -28,31 +28,75 @@
          spacing="110.0" 
          alignment="TOP_LEFT" 
          style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
-         prefWidth="970" prefHeight="50"
-         minWidth="970" minHeight="50"
-         maxWidth="970" maxHeight="50">
+         prefWidth="1000" prefHeight="50"
+         minWidth="1000" minHeight="50"
+         maxWidth="1000" maxHeight="50">
 
-         <VBox 
+         <!-- Input -->
+         <HBox 
+            spacing="5.0" 
+            alignment="CENTER"
+            style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;"
+            prefWidth="280" prefHeight="40"
+            minWidth="280" minHeight="40"
+            maxWidth="280" maxHeight="40">
+
+            <Label 
+               style=" 
+                  -fx-font-size: 17px; 
+                  -fx-text-fill: #484848ff;
+                  -fx-padding: 5;
+                  -fx-font-family: FreeSans;
+                  -fx-font-weight: bold;
+               "
+               text="(XT_1)"/> <!-- Static information -->
+
+            <Label 
+               style=" 
+                  -fx-font-size: 17px; 
+                  -fx-text-fill: #484848ff;
+                  -fx-padding: 5;
+                  -fx-font-family: FreeSans;
+                  -fx-font-weight: bold;
+               "
+               fx:id="firstSensorPlaceLabel"
+               text=""/> <!-- Dynamic information received  -->
+        
+         </HBox> 
+
+         <!-- Output -->
+         <HBox 
             spacing="1.0" 
             alignment="CENTER"
             style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;"
             prefWidth="280" prefHeight="40"
             minWidth="280" minHeight="40"
             maxWidth="280" maxHeight="40">
-        
-         </VBox> 
 
-         <VBox 
-            spacing="1.0" 
-            alignment="CENTER"
-            style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;"
-            prefWidth="280" prefHeight="40"
-            minWidth="280" minHeight="40"
-            maxWidth="280" maxHeight="40">
-        
-         </VBox> 
+            <Label 
+               style=" 
+                  -fx-font-size: 17px; 
+                  -fx-text-fill: #484848ff;
+                  -fx-padding: 5;
+                  -fx-font-family: FreeSans;
+                  -fx-font-weight: bold;
+               "
+               text="(XT_2)"/> <!-- Static information -->
 
-      </HBox>
+            <Label 
+               style=" 
+                  -fx-font-size: 17px; 
+                  -fx-text-fill: #484848ff;
+                  -fx-padding: 5;
+                  -fx-font-family: FreeSans;
+                  -fx-font-weight: bold;
+               "
+               fx:id="secondSensorPlaceLabel"
+               text=""/> <!-- Dynamic information received  -->
+        
+         </HBox> 
+        
+      </HBox> 
 
       <!-- Wrapper Info Container -->
       <HBox
@@ -65,44 +109,278 @@
 
          <!-- Info Container -->
          <HBox 
-            spacing="90.0" 
+            spacing="140.0" 
             alignment="TOP_LEFT" 
             style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
-            prefWidth="700" prefHeight="410"
-            minWidth="700" minHeight="410"
-            maxWidth="700" maxHeight="410">
+            prefWidth="680" prefHeight="410"
+            minWidth="680" minHeight="410"
+            maxWidth="680" maxHeight="410">
 
+            <!-- Data XT_1 -->
             <VBox 
-               spacing="10.0" 
+               spacing="5.0" 
                alignment="CENTER" 
                style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
-               prefWidth="300" prefHeight="400"
-               minWidth="300" minHeight="400"
-               maxWidth="300" maxHeight="400">
+               prefWidth="260" prefHeight="400"
+               minWidth="260" minHeight="400"
+               maxWidth="260" maxHeight="400">
 
+               <!-- Date Time-->
+               <HBox 
+                  spacing="5.0" 
+                  alignment="CENTER_LEFT" 
+                  style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+                  prefWidth="250" prefHeight="50"
+                  minWidth="250" minHeight="50"
+                  maxWidth="250" maxHeight="50">
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     text="Дата :"/> <!-- Static information -->
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     fx:id="firstSensorDateTimeLabel"
+                     text=""/> <!-- Dynamic information received  -->
+               </HBox>
+
+               <!-- Wheels-->
+               <HBox 
+                  spacing="12.0" 
+                  alignment="CENTER_LEFT" 
+                  style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+                  prefWidth="250" prefHeight="50"
+                  minWidth="250" minHeight="50"
+                  maxWidth="250" maxHeight="50">
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     text="Колесная пара :"/> <!-- Static information -->
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     fx:id="firstSensorWheelLabel"
+                     text=""/> <!-- Dynamic information received  -->
+               
+               </HBox> 
+
+               <!-- Speed -->
+               <HBox
+                  spacing="10.0" 
+                  alignment="CENTER_LEFT" 
+                  style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+                  prefWidth="250" prefHeight="50"
+                  minWidth="250" minHeight="50"
+                  maxWidth="250" maxHeight="50">
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     text="Скорость [км/ч] :"/> <!-- Static information -->
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     fx:id="firstSensorSpeedLabel" 
+                     text=""/> <!-- Dynamic information received  -->
+               
+               </HBox> 
 
             </VBox>
 
+            <!-- Data XT_2 -->
             <VBox
-               spacing="10.0" 
+               spacing="5.0" 
                alignment="CENTER" 
                style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
-               prefWidth="300" prefHeight="400"
-               minWidth="300" minHeight="400"
-               maxWidth="300" maxHeight="400">
+               prefWidth="260" prefHeight="400"
+               minWidth="260" minHeight="400"
+               maxWidth="260" maxHeight="400">
+
+               <!-- Date Time-->
+               <HBox 
+                  spacing="5.0" 
+                  alignment="CENTER_LEFT" 
+                  style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+                  prefWidth="250" prefHeight="50"
+                  minWidth="250" minHeight="50"
+                  maxWidth="250" maxHeight="50">
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     text="Дата :"/> <!-- Static information -->
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     fx:id="secondSensorDateTimeLabel"
+                     text=""/> <!-- Dynamic information received  -->
+               </HBox>
+
+               <!-- Wheels-->
+               <HBox 
+                  spacing="12.0" 
+                  alignment="CENTER_LEFT" 
+                  style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+                  prefWidth="250" prefHeight="50"
+                  minWidth="250" minHeight="50"
+                  maxWidth="250" maxHeight="50">
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     text="Колесная пара :"/> <!-- Static information -->
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     fx:id="secondSensorWheelLabel"
+                     text=""/> <!-- Dynamic information received  -->
+               
+               </HBox> 
+
+               <!-- Speed -->
+               <HBox
+                  spacing="10.0" 
+                  alignment="CENTER_LEFT" 
+                  style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+                  prefWidth="250" prefHeight="50"
+                  minWidth="250" minHeight="50"
+                  maxWidth="250" maxHeight="50">
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     text="Скорость [км/ч] :"/> <!-- Static information -->
+
+                  <Label 
+                     style=" 
+                        -fx-font-size: 17px; 
+                        -fx-text-fill: #484848ff;
+                        -fx-padding: 5;
+                        -fx-font-family: FreeSans;
+                        -fx-font-weight: bold;
+                     "
+                     fx:id="secondSensorSpeedLabel" 
+                     text=""/> <!-- Dynamic information received  -->
+               
+               </HBox> 
+
 
             </VBox>
          </HBox>
 
          <!-- Warning Container -->
          <VBox 
-            spacing="10.0" 
-            alignment="CENTER" 
+            spacing="30.0" 
+            alignment="TOP_CENTER" 
             style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
             prefWidth="275" prefHeight="410"
             minWidth="275" minHeight="410"
             maxWidth="275" maxHeight="410">
-         
+
+            <!-- Warning Static Text -->
+            <VBox
+               spacing="10.0" 
+               alignment="TOP_LEFT" 
+               style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+               prefWidth="230" prefHeight="50"
+               minWidth="230" minHeight="50"
+               maxWidth="230" maxHeight="50">
+
+               <Label 
+                  style=" 
+                     -fx-font-size: 30px; 
+                     -fx-text-fill: #cb0e0eff;
+                     -fx-padding: 5;
+                     -fx-font-family: FreeSans;
+                     -fx-font-weight: bold;
+                  "
+                  text="!ВНИМАНИЕ!"/> <!-- Static information -->
+            
+            </VBox>
+
+            <!-- Warning Dinamic Text -->
+            <VBox
+               spacing="10.0" 
+               alignment="CENTER" 
+               style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+               prefWidth="230" prefHeight="150"
+               minWidth="230" minHeight="150"
+               maxWidth="230" maxHeight="150">
+
+               <Label 
+                  style=" 
+                     -fx-font-size: 30px; 
+                     -fx-text-fill: #484848ff;
+                     -fx-padding: 5;
+                     -fx-font-family: FreeSans;
+                     -fx-font-weight: bold;
+                  "
+                  fx:id="warningFieldLabel" 
+                  text=""/> <!-- Dynamic information received  -->
+            
+            </VBox>
          
          </VBox>
 
@@ -111,13 +389,119 @@
 
       <!-- Path Status Container -->
       <VBox 
-         spacing="10.0" 
+         spacing="2.0" 
          alignment="CENTER" 
          style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
          prefWidth="1000" prefHeight="210"
          minWidth="1000" minHeight="210"
          maxWidth="1000" maxHeight="210">
-      
+
+         <Label 
+            style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+            " 
+            text="Состяние пути"/> <!-- Static information -->
+
+         <!-- Trains on Path --> 
+         <HBox
+            spacing="10.0" 
+            alignment="TOP_LEFT" 
+            style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+            prefWidth="990" prefHeight="50"
+            minWidth="990" minHeight="50"
+            maxWidth="990" maxHeight="50">
+
+            <Label 
+               style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+               " 
+               text="- Количество составов на пути →"/> <!-- Static information -->
+
+            <Label 
+               style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+               " 
+               fx:id="trainsNumberLabel"
+               text=""/> <!-- Dynamic information received  -->
+               
+         </HBox>
+
+         <!--Length of trains -->
+         <HBox            
+            spacing="10.0" 
+            alignment="TOP_LEFT" 
+            style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+            prefWidth="990" prefHeight="50"
+            minWidth="990" minHeight="50"
+            maxWidth="990" maxHeight="50">
+
+            <Label 
+               style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+               " 
+               text="- Протяженность составов [колес. пар] →"/> <!-- Static information -->
+
+            <Label 
+               style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+               " 
+               fx:id="trainsLengthLabel"
+               text=""/> <!-- Dynamic information received  -->
+            
+         </HBox>
+
+         <!-- Average speed -->
+         <HBox            
+            spacing="15.0" 
+            alignment="TOP_LEFT" 
+            style="-fx-border-color: black; -fx-border-width: 1; -fx-padding: 5;" 
+            prefWidth="990" prefHeight="50"
+            minWidth="990" minHeight="50"
+            maxWidth="990" maxHeight="50">
+
+            <Label 
+               style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+               " 
+               text="- Средняя скорость движения [км/ч] →"/> <!-- Static information -->
+
+            <Label 
+               style=" 
+               -fx-font-size: 25px; 
+               -fx-text-fill: #484848ff;
+               -fx-padding: 5;
+               -fx-font-family: FreeSans;
+               -fx-font-weight: bold;
+               " 
+               fx:id="averageSpeedTrainsLabel"
+               text=""/> <!-- Dynamic information received  -->
+            
+         </HBox>
+
       </VBox>
 
    </VBox>
