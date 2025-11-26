@@ -6,5 +6,6 @@ module rail.stream {
     requires picocontainer;
 
     opens rail.stream.controllers to javafx.fxml, picocontainer;
+    opens rail.stream.config to picocontainer;
     exports rail.stream;
 }

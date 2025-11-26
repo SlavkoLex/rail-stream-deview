@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import rail.stream.config.DeviewAppConfig;
+import rail.stream.config.FXMLSimpleFactory;
 import rail.stream.controllers.PrimaryController;
 
 import java.io.IOException;
@@ -15,13 +17,19 @@ public class DeviewApp extends Application {
     @Override
     public void start(Stage stage) throws IOException { 
 
-        // TODO: Add try -> catch IOException for  "Parent loadedSceneParts = fxmlLoader.load();"
+        DeviewAppConfig appConfig = DeviewAppConfig.getConfigInstance();
 
-        FXMLLoader fxmlLoader = getFXMLLoader("/rail/stream/views/primary");
+        FXMLSimpleFactory fxmlSimpleFactory = appConfig.getPreparedPicoContainer().getComponent(FXMLSimpleFactory.class);
+
+// For one Scene
+        fxmlSimpleFactory.setPathToSource("/rail/stream/views/primary.fxml");
+        FXMLLoader fxmlLoader = fxmlSimpleFactory.createView();
 
         Parent mainScenElements = fxmlLoader.load();
 
         PrimaryController controller = fxmlLoader.getController();
+
+// -- Передать ссылку на объект контроллера классу который выполняет обновление данных 
 
         controller.setFirstSensorPlaceLabel("Техникум (1361 км)"); // -- Required: Dinamic info (Mockup)
         controller.setSecondSensorPlaceLabel("Звездочка (1401 км)"); // -- Required: Dinamic info (Mockup)
@@ -49,12 +57,7 @@ public class DeviewApp extends Application {
 
         stage.show();
 
-        System.out.println("Show !!");
-    }
-
-
-    private FXMLLoader getFXMLLoader(String fxml){
-        return new FXMLLoader(DeviewApp.class.getResource(fxml + ".fxml"));
+        // --- Метсто обновления данных для "Сцены"
     }
 
     private Scene getScene(Parent sceneElements, int widthScene, int heightScene){
@@ -63,6 +66,7 @@ public class DeviewApp extends Application {
 
     public static void main(String[] args) {
         launch(DeviewApp.class); // --Start JavaFX application
+        
     }
 
 }
