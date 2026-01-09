@@ -1,4 +1,4 @@
-package rail.stream.config;
+package rail.stream.vision.config;
 
 import java.net.URL;
 import java.util.Optional;
